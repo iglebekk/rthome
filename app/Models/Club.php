@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
-#[Fillable(['name', 'organization_number', 'invoice_name', 'account_number', 'locale', 'invoice_sequence', 'public_events_token',
+#[Fillable(['name', 'organization_number', 'invoice_name', 'account_number', 'locale', 'invoice_sequence', 'public_events_token', 'handbook_markdown',
     'public_events_enabled'])]
 class Club extends Model
 {
@@ -34,6 +34,11 @@ class Club extends Model
     public function links(): HasMany
     {
         return $this->hasMany(Link::class);
+    }
+
+    public function handbookVersions(): HasMany
+    {
+        return $this->hasMany(ClubHandbookVersion::class);
     }
 
     public function invitations(): HasMany

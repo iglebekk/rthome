@@ -27,3 +27,26 @@
 [x-cloak] {
     display: none !important;
 }
+
+@utility handbook-content {
+    @apply text-base leading-7;
+
+    & h1 { @apply mb-4 text-3xl font-semibold; }
+    & h2 { @apply mt-6 mb-3 text-2xl font-semibold; }
+    & h3 { @apply mt-5 mb-2 text-xl font-semibold; }
+    & p { @apply my-3; }
+    & ul { @apply my-3 list-disc pl-6; }
+    & ol { @apply my-3 list-decimal pl-6; }
+    & blockquote { @apply my-4 border-l-4 border-emerald-500 pl-4; }
+    & a { @apply text-emerald-700 underline dark:text-emerald-300; }
+    & pre { @apply my-4 overflow-x-auto rounded-lg bg-zinc-100 p-4 font-mono text-sm dark:bg-zinc-800; }
+    & code { @apply font-mono text-sm; }
+}
+
+@layer components {
+    .handbook-contents [data-level="2"] { @apply pl-3; }
+    .handbook-contents [data-level="3"] { @apply pl-6; }
+    .handbook-contents [data-level="4"] { @apply pl-9; }
+    .handbook-contents [data-level="5"] { @apply pl-12; }
+    .handbook-contents [data-level="6"] { @apply pl-15; }
+}

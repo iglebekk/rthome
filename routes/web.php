@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\IdentifyAccountController;
 use App\Http\Controllers\Auth\MemberActivationController;
 use App\Http\Controllers\BrregEntityController;
 use App\Http\Controllers\ClubController;
+use App\Http\Controllers\ClubHandbookController;
 use App\Http\Controllers\ClubInvitationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventController;
@@ -58,6 +59,12 @@ Route::middleware(['auth', 'verified'])->group(function (): void {
     Route::put('/clubs/{club}/organization-number', [ClubController::class, 'updateOrganizationNumber'])
         ->name('clubs.organization-number.update');
     Route::get('/clubs/{club}/dashboard', [DashboardController::class, 'show'])->name('clubs.dashboard');
+    Route::get('/clubs/{club}/handbook', [ClubHandbookController::class, 'show'])->name('clubs.handbook.show');
+    Route::get('/clubs/{club}/handbook/edit', [ClubHandbookController::class, 'edit'])->name('clubs.handbook.edit');
+    Route::put('/clubs/{club}/handbook', [ClubHandbookController::class, 'update'])->name('clubs.handbook.update');
+    Route::get('/clubs/{club}/handbook/versions', [ClubHandbookController::class, 'versions'])->name('clubs.handbook.versions.index');
+    Route::get('/clubs/{club}/handbook/versions/{version}', [ClubHandbookController::class, 'version'])->name('clubs.handbook.versions.show');
+    Route::post('/clubs/{club}/handbook/versions/{version}/restore', [ClubHandbookController::class, 'restore'])->name('clubs.handbook.versions.restore');
     Route::get('/clubs/{club}/settings/events', [ClubController::class, 'settingsEvents'])->name('clubs.settings.events');
     Route::post('/clubs/{club}/settings/events/import', [ClubController::class, 'importEvents'])->name('clubs.settings.events.import');
     Route::get('/clubs/{club}/settings/members', [ClubController::class, 'settingsMembers'])->name('clubs.settings.members');

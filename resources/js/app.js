@@ -1,3 +1,7 @@
+import { Editor } from '@tiptap/core';
+import StarterKit from '@tiptap/starter-kit';
+import { Markdown } from '@tiptap/markdown';
+
 const printOnLoad = () => {
     if (document.body?.hasAttribute('data-print-on-load')) {
         window.print();
@@ -88,6 +92,108 @@ document.addEventListener('click', async (event) => {
         return;
     }
 });
+
+const initializeHandbookEditor = (form) => {
+    const source = form.querySelector('textarea[name="handbook_markdown"]');
+    const raw = form.querySelector('[data-handbook-raw]');
+    const visual = form.querySelector('[data-handbook-visual]');
+    const canvas = form.querySelector('[data-handbook-canvas]');
+    let editor;
+    let mode = 'visual';
+
+    const createEditor = () => new Editor({
+        element: canvas,
+        extensions: [
+            StarterKit.configure({
+                link: { openOnClick: false, autolink: true, defaultProtocol: 'https' },
+            }),
+            Markdown,
+        ],
+        content: source.value,
+        contentType: 'markdown',
+        editorProps: { attributes: { 'aria-label': form.dataset.editorLabel } },
+        onUpdate: ({ editor: currentEditor }) => {
+            source.value = currentEditor.getMarkdown();
+        },
+    });
+
+    const showMode = (nextMode) => {
+        if (mode === nextMode) {
+            return;
+        }
+
+        if (nextMode === 'markdown') {
+            source.value = editor.getMarkdown();
+            editor.destroy();
+            editor = null;
+        } else {
+            editor = createEditor();
+        }
+
+        mode = nextMode;
+        visual.hidden = mode !== 'visual';
+        raw.hidden = mode !== 'markdown';
+        form.querySelectorAll('[data-handbook-mode]').forEach((button) => {
+            button.setAttribute('aria-pressed', String(button.dataset.handbookMode === mode));
+        });
+    };
+
+    editor = createEditor();
+    visual.hidden = false;
+    raw.hidden = true;
+    form.querySelector('[data-handbook-mode="visual"]').setAttribute('aria-pressed', 'true');
+    form.querySelector('[data-handbook-mode="markdown"]').setAttribute('aria-pressed', 'false');
+
+    form.addEventListener('click', (event) => {
+        const modeButton = event.target.closest('[data-handbook-mode]');
+
+        if (modeButton) {
+            showMode(modeButton.dataset.handbookMode);
+
+            return;
+        }
+
+        const command = event.target.closest('[data-handbook-command]')?.dataset.handbookCommand;
+
+        if (! command || ! editor) {
+            return;
+        }
+
+        const chain = editor.chain().focus();
+
+        switch (command) {
+            case 'heading-one': chain.toggleHeading({ level: 1 }).run(); break;
+            case 'heading-two': chain.toggleHeading({ level: 2 }).run(); break;
+            case 'bold': chain.toggleBold().run(); break;
+            case 'italic': chain.toggleItalic().run(); break;
+            case 'bullet-list': chain.toggleBulletList().run(); break;
+            case 'ordered-list': chain.toggleOrderedList().run(); break;
+            case 'link': {
+                const url = window.prompt(form.dataset.linkPrompt, editor.getAttributes('link').href ?? '');
+
+                if (url === null) {
+                    return;
+                }
+
+                if (url === '') {
+                    chain.extendMarkRange('link').unsetLink().run();
+                } else {
+                    chain.extendMarkRange('link').setLink({ href: url }).run();
+                }
+
+                break;
+            }
+        }
+    });
+
+    form.addEventListener('submit', () => {
+        if (editor) {
+            source.value = editor.getMarkdown();
+        }
+    });
+};
+
+document.querySelectorAll('[data-handbook-editor]').forEach(initializeHandbookEditor);
 
 const invoiceCurrency = (form, amount) => new Intl.NumberFormat(
     form.dataset.locale === 'nb' ? 'nb-NO' : 'en',

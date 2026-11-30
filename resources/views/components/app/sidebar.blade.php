@@ -30,6 +30,9 @@
             <a href="{{ route('clubs.links.index', $club) }}" class="app-nav-link">
                 <flux:icon name="link" class="size-5" />{{ __('app.navigation.links') }}
             </a>
+            <a href="{{ route('clubs.handbook.show', $club) }}" class="app-nav-link">
+                <x-app.icon name="book-open" class="size-5" />{{ __('app.navigation.handbook') }}
+            </a>
             <a href="{{ route('clubs.invoices.index', $club) }}" class="app-nav-link">
                 <flux:icon name="document-text" class="size-5" />{{ __('app.navigation.invoices') }}
             </a>
