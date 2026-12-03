@@ -13,6 +13,7 @@ return [
         'events' => 'Arrangementer',
         'import_events' => 'Importer arrangementer',
         'links' => 'Lenker',
+        'handbook' => 'Klubbhåndbok',
         'settings' => 'Innstillinger',
         'club_details' => 'Klubbdetaljer',
         'member_import' => 'Importer medlemmer',

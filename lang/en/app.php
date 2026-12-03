@@ -13,6 +13,7 @@ return [
         'events' => 'Events',
         'import_events' => 'Import events',
         'links' => 'Links',
+        'handbook' => 'Club handbook',
         'settings' => 'Settings',
         'club_details' => 'Club details',
         'member_import' => 'Import members',
