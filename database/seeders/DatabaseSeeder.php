@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Actions\CreateInvoicesAction;
 use App\Actions\CreditInvoiceAction;
 use App\Actions\MarkInvoicePaidAction;
+use App\Actions\SaveClubHandbookAction;
 use App\Enums\VatTreatment;
 use App\Models\Club;
 use App\Models\Event;
@@ -44,6 +45,10 @@ class DatabaseSeeder extends Seeder
                 'name' => $user->name,
                 'email' => $user->email,
             ]);
+
+        $saveHandbook = app(SaveClubHandbookAction::class);
+        $saveHandbook->handle($user, $club->getKey(), "# Club handbook\n\nWelcome to the club.", 0);
+        $saveHandbook->handle($user, $club->getKey(), "# Club handbook\n\nWelcome to the club.\n\n## Events\n\nCheck the calendar for upcoming events.", 1);
 
         $members = Member::factory()->count(4)->for($club)->create();
 
