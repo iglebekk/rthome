@@ -143,6 +143,36 @@ test('web event creation accepts local date fields and stores an uploaded image'
     Storage::disk('public')->assertExists($event->image_path);
 });
 
+test('web event times are parsed and shown in the browser timezone cookie', function () {
+    [$user, $club] = createAdministrationContext();
+
+    $this->actingAs($user)->withUnencryptedCookie('timezone', 'Europe/Oslo')->post(route('clubs.events.store', $club), [
+        'name' => 'Summer gathering',
+        'starts_at' => '2030-06-01T18:00',
+        'ends_at' => '2030-06-01T20:00',
+    ])->assertRedirectToRoute('clubs.events.index', $club);
+
+    $event = $club->events()->sole();
+    expect($event->starts_at->toISOString())->toBe('2030-06-01T16:00:00.000000Z');
+
+    $this->actingAs($user)->withUnencryptedCookie('timezone', 'Europe/Oslo')
+        ->get(route('clubs.events.show', [$club, $event]))
+        ->assertOk()
+        ->assertSee('18:00');
+});
+
+test('web event times fall back to UTC for an invalid timezone cookie', function () {
+    [$user, $club] = createAdministrationContext();
+
+    $this->actingAs($user)->withUnencryptedCookie('timezone', 'Foo/Bar')->post(route('clubs.events.store', $club), [
+        'name' => 'Summer gathering',
+        'starts_at' => '2030-06-01T18:00',
+        'ends_at' => '2030-06-01T20:00',
+    ])->assertRedirectToRoute('clubs.events.index', $club);
+
+    expect($club->events()->sole()->starts_at->toISOString())->toBe('2030-06-01T18:00:00.000000Z');
+});
+
 test('web event updates redirect to the event view', function () {
     [$user, $club] = createAdministrationContext();
     $event = Event::factory()->for($club)->create();

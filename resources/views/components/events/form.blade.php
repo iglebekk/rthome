@@ -4,8 +4,8 @@
     <x-form :action="$event ? route('clubs.events.update', [$club, $event]) : route('clubs.events.store', $club)" :method="$event ? 'PUT' : 'POST'" enctype="multipart/form-data">
         <x-form.input name="name" :label="__('events.fields.name')" :value="old('name', $event?->name)" required autofocus />
         <div class="grid gap-5 sm:grid-cols-2">
-            <x-form.date-time name="starts_at" :label="__('events.fields.starts_at')" :value="old('starts_at', $event?->starts_at?->format('Y-m-d\TH:i'))" required />
-            <x-form.date-time name="ends_at" :label="__('events.fields.ends_at')" :value="old('ends_at', $event?->ends_at?->format('Y-m-d\TH:i'))" required />
+            <x-form.date-time name="starts_at" :label="__('events.fields.starts_at')" :value="old('starts_at', $event?->starts_at?->timezone(config('app.display_timezone'))?->format('Y-m-d\TH:i'))" required />
+            <x-form.date-time name="ends_at" :label="__('events.fields.ends_at')" :value="old('ends_at', $event?->ends_at?->timezone(config('app.display_timezone'))?->format('Y-m-d\TH:i'))" required />
         </div>
         <x-form.input name="location" :label="__('events.fields.location')" :value="old('location', $event?->location)" />
         <x-form.input name="registration_url" type="url" :label="__('events.fields.registration_url')" :value="old('registration_url', $event?->registration_url)" />

@@ -39,11 +39,11 @@
     <x-app.card class="grid content-start gap-5 p-6">
         <div class="grid gap-1">
             <x-app.text size="sm">{{ __('events.fields.starts_at') }}</x-app.text>
-            <x-app.heading size="lg">{{ $event->starts_at->translatedFormat('M j, Y · H:i') }}</x-app.heading>
+            <x-app.heading size="lg">{{ $event->starts_at->timezone(config('app.display_timezone'))->translatedFormat('M j, Y · H:i') }}</x-app.heading>
         </div>
         <div class="grid gap-1">
             <x-app.text size="sm">{{ __('events.fields.ends_at') }}</x-app.text>
-            <x-app.heading size="lg">{{ $event->ends_at->translatedFormat('M j, Y · H:i') }}</x-app.heading>
+            <x-app.heading size="lg">{{ $event->ends_at->timezone(config('app.display_timezone'))->translatedFormat('M j, Y · H:i') }}</x-app.heading>
         </div>
         @if ($event->location)
             <div class="grid gap-1">

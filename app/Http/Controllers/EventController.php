@@ -148,7 +148,7 @@ class EventController extends Controller
     {
         foreach (['starts_at', 'ends_at'] as $attribute) {
             if (isset($attributes[$attribute])) {
-                $attributes[$attribute] = CarbonImmutable::parse($attributes[$attribute])->utc();
+                $attributes[$attribute] = CarbonImmutable::parse($attributes[$attribute], config('app.display_timezone'))->utc();
             }
         }
 

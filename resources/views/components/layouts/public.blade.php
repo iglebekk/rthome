@@ -8,6 +8,7 @@
         <meta name="color-scheme" content="light dark">
         <meta name="robots" content="noindex, nofollow">
         <title>{{ $title }} · {{ config('app.name') }}</title>
+        <script>document.cookie = 'timezone=' + Intl.DateTimeFormat().resolvedOptions().timeZone + ';path=/;max-age=31536000;samesite=lax';</script>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <x-app.flux-styles />
     </head>
