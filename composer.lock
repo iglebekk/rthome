@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2a7949a111e39fce3a315749d2abd858",
+    "content-hash": "14d7a92fc61cb25b2582d68cc1a0620b",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -2570,16 +2570,16 @@
         },
         {
             "name": "livewire/livewire",
-            "version": "v4.4.7",
+            "version": "v4.4.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/livewire/livewire.git",
-                "reference": "5976d18b1c808287017a17337d9e68dc1ca64ca2"
+                "reference": "bc405ddd36eea5f08a60113ea79d3030ba3b9911"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/livewire/livewire/zipball/5976d18b1c808287017a17337d9e68dc1ca64ca2",
-                "reference": "5976d18b1c808287017a17337d9e68dc1ca64ca2",
+                "url": "https://api.github.com/repos/livewire/livewire/zipball/bc405ddd36eea5f08a60113ea79d3030ba3b9911",
+                "reference": "bc405ddd36eea5f08a60113ea79d3030ba3b9911",
                 "shasum": ""
             },
             "require": {
@@ -2634,7 +2634,7 @@
             "description": "A front-end framework for Laravel.",
             "support": {
                 "issues": "https://github.com/livewire/livewire/issues",
-                "source": "https://github.com/livewire/livewire/tree/v4.4.7"
+                "source": "https://github.com/livewire/livewire/tree/v4.4.14"
             },
             "funding": [
                 {
@@ -2642,7 +2642,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-09-28T18:12:51+00:00"
+            "time": "2026-12-29T02:38:59+00:00",
+            "published-time": "2026-12-29T02:40:10+00:00"
         },
         {
             "name": "masterminds/html5",
@@ -10285,16 +10286,16 @@
             "time": "2026-03-17T11:56:53+00:00"
         },
         {
-            "name": "iglebekk/generelle-laravel-prinsipper",
+            "name": "iglebekk/laravel-instructions",
             "version": "v3.0.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/iglebekk/generelle-laravel-prinsipper.git",
+                "url": "https://github.com/iglebekk/laravel-instructions.git",
                 "reference": "5a684451580ba34f05e14ef7713fff7c84091c06"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/iglebekk/generelle-laravel-prinsipper/zipball/5a684451580ba34f05e14ef7713fff7c84091c06",
+                "url": "https://api.github.com/repos/iglebekk/laravel-instructions/zipball/5a684451580ba34f05e14ef7713fff7c84091c06",
                 "reference": "5a684451580ba34f05e14ef7713fff7c84091c06",
                 "shasum": ""
             },
@@ -10335,10 +10336,11 @@
                 "principles"
             ],
             "support": {
-                "issues": "https://github.com/iglebekk/generelle-laravel-prinsipper/issues",
-                "source": "https://github.com/iglebekk/generelle-laravel-prinsipper/tree/v3.0.3"
+                "issues": "https://github.com/iglebekk/laravel-instructions/issues",
+                "source": "https://github.com/iglebekk/laravel-instructions/tree/v3.0.3"
             },
-            "time": "2026-09-16T14:35:48+00:00"
+            "time": "2026-09-16T14:35:48+00:00",
+            "published-time": "2026-10-24T09:51:27+00:00"
         },
         {
             "name": "jean85/pretty-package-versions",
