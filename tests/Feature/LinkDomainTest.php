@@ -134,6 +134,19 @@ test('dashboard shows at most ten links even when all are pinned', function () {
     expect($response->viewData('links'))->toHaveCount(10);
 });
 
+test('the links list offers editing and confirmed deletion for each link', function () {
+    [$user, $club] = createLinkClubMember();
+    $link = Link::factory()->for($club)->create();
+
+    $this->actingAs($user)->get(route('clubs.links.index', $club))
+        ->assertOk()
+        ->assertSee('href="'.$link->url.'" target="_blank"', false)
+        ->assertSee('href="'.route('clubs.links.edit', [$club, $link]).'"', false)
+        ->assertSeeText(__('links.delete_title', ['name' => $link->name]))
+        ->assertSee('action="'.route('clubs.links.destroy', [$club, $link]).'"', false)
+        ->assertSee('value="DELETE"', false);
+});
+
 test('links are isolated between clubs', function () {
     [$user, $club] = createLinkClubMember();
     $otherClub = Club::factory()->create();

@@ -16,6 +16,7 @@ return [
     'empty' => 'No links yet',
     'empty_description' => 'Add the first useful resource for your club.',
     'actions' => [
+        'menu' => 'Actions for :name',
         'create' => 'Add link',
         'edit' => 'Edit link',
         'delete' => 'Delete link',
