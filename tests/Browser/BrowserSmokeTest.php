@@ -3,6 +3,7 @@
 use App\Models\Club;
 use App\Models\ClubInvitation;
 use App\Models\Invoice;
+use App\Models\Link;
 use App\Models\Member;
 use App\Models\Position;
 use App\Models\Product;
@@ -240,4 +241,29 @@ test('the dashboard positions grid adapts between desktop and mobile widths', fu
         ->assertScript("getComputedStyle(document.querySelector('[data-test=\"dashboard-positions-grid\"]')).gridTemplateColumns.split(' ').length === 1")
         ->assertNoJavaScriptErrors()
         ->assertNoConsoleLogs();
+});
+
+test('members can manage links from the list', function () {
+    $user = User::factory()->create();
+    $club = Club::factory()->create();
+    Member::factory()->for($club)->for($user)->create();
+    Link::factory()->for($club)->create(['name' => 'Club website']);
+
+    $this->actingAs($user);
+
+    visit(route('clubs.links.index', $club))
+        ->click('[aria-label="Actions for Club website"]')
+        ->click(__('links.actions.edit'))
+        ->fill('name', 'Club calendar')
+        ->click(__('app.actions.save'))
+        ->assertSee('Club calendar')
+        ->click('[aria-label="Actions for Club calendar"]')
+        ->click('main button[data-flux-menu-item]')
+        ->assertSee(__('links.delete_title', ['name' => 'Club calendar']))
+        ->click(__('app.actions.cancel'))
+        ->click('[aria-label="Actions for Club calendar"]')
+        ->click('main button[data-flux-menu-item]')
+        ->click('dialog[open] button[type="submit"]')
+        ->assertSee(__('links.empty'))
+        ->assertNoJavaScriptErrors();
 });

@@ -16,6 +16,7 @@ return [
     'empty' => 'Ingen lenker ennå',
     'empty_description' => 'Legg til klubbens første nyttige ressurs.',
     'actions' => [
+        'menu' => 'Handlinger for :name',
         'create' => 'Legg til lenke',
         'edit' => 'Rediger lenke',
         'delete' => 'Slett lenke',
